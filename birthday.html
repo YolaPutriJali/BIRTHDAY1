@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("IMG-20250816-WA0269.jpg") no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+      text-align: center;
+    }
+    .overlay {
+      background: rgba(255, 255, 255, 0.6);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .slide {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      padding: 50px;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+    .active {
+      display: block;
+      animation: fade 1s;
+    }
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    h1, h2, p {
+      color: #000;
+      text-shadow: 2px 2px 5px rgba(255,255,255,0.8);
+    }
+    .btn {
+      background: #fff;
+      color: #ff4e50;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ff4e50;
+      color: #fff;
+    }
+    #btnUsil {
+      position: absolute;
+    }
+    /* Hadiah kejutan */
+    #kado {
+      display: none;
+      font-size: 22px;
+      margin-top: 25px;
+      color: #d63384;
+      font-weight: bold;
+      animation: pop 0.6s ease-in-out;
+    }
+    @keyframes pop {
+      0% {transform: scale(0);}
+      100% {transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide1">
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <h2>For epiy giloo</h2>
+    <button class="btn" onclick="nextSlide()">Lanjut ➡️</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide2">
+    <h1>Badoa surang disiko dih</h1>
+    <button class="btn" onclick="nextSlide()">Lanjut ➡️</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" id="slide3">
+    <h1>Aamiin</h1>
+    <p>Semangat menjalani hari hari, mewujudkan semua impian, makin sayang jo yola yaa sayangkuu, semoga happy selalu💕</p>
+    
+    <button id="btnUsil" class="btn">HAHAHA tambah gaek, cubo takan tombol iko piy</button>
+    <br><br>
+    <button class="btn" onclick="showGift()">🎁 Buka Kadonyo piy 🎁</button>
+    <div id="kado">💖 MUACH SAYANGKUU 💖</div>
+  </div>
+
+  <script>
+    let current = 1;
+
+    function nextSlide() {
+      document.getElementById("slide" + current).classList.remove("active");
+      current++;
+      document.getElementById("slide" + current).classList.add("active");
+    }
+
+    // Tombol usil kabur
+    const btnUsil = document.getElementById("btnUsil");
+    btnUsil.addEventListener("mouseover", () => {
+      btnUsil.style.top = Math.random() * (window.innerHeight - 60) + "px";
+      btnUsil.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    });
+
+    // Tombol kado
+    function showGift() {
+      document.getElementById("kado").style.display = "block";
+      // confetti 🎉
+      for (let i = 0; i < 20; i++) {
+        let conf = document.createElement("div");
+        conf.innerHTML = "🎉";
+        conf.style.position = "fixed";
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.top = "-50px";
+        conf.style.fontSize = "24px";
+        conf.style.animation = "fall 3s linear forwards";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+      }
+    }
+
+    // Animasi confetti jatuh
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes fall {
+        to { transform: translateY(${window.innerHeight + 50}px); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
